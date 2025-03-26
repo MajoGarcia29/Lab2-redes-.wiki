@@ -1,21 +1,16 @@
 # Wiki - Laboratorio de Redes SOHO y Servicios IPv4
 
 ## 1. Introducción
-Este laboratorio tiene como objetivo reforzar conceptos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo mediante la construcción y configuración de una red SOHO en Cisco Packet Tracer. Se implementarán servicios como DHCP, DNS y NAT, además de protocolos de enrutamiento como EIGRP/OSPF. 
-
-**Referencias:**
-- IEEE 802.3 - Estándar de Ethernet.
-- IEEE 802.11 - Estándar de redes inalámbricas.
-- Cisco Networking Academy, "Introduction to Networks," Cisco Press, 2023.
+Este laboratorio tiene como objetivo reforzar conceptos sobre redes LAN, WLAN, VLAN, IPv4 y subneteo mediante la construcción y configuración de una red SOHO en Cisco Packet Tracer. A través de esta práctica, se implementarán servicios esenciales como DHCP, DNS y NAT, además de protocolos de enrutamiento como EIGRP y OSPF, permitiendo a los estudiantes comprender mejor la administración de redes en entornos reales.
 
 ## 2. Metodología
 
 ### 2.1. Esquema de Direccionamiento IPv4
-Se diseñó un esquema de subneteo basado en los siguientes requerimientos:
-- VLAN 30 y VLAN 50: 1022 clientes cada una.
-- VLAN 99 y VLAN 65: 254 clientes cada una.
+El esquema de direccionamiento se diseñó con base en los siguientes requerimientos de cada VLAN:
+- **VLAN 30 y VLAN 50:** Deben soportar hasta 1022 clientes cada una.
+- **VLAN 99 y VLAN 65:** Deben soportar hasta 254 clientes cada una.
 
-Se asignaron direcciones IP siguiendo las reglas de subneteo y direccionamiento establecidas en la guía de diseño estructurado. 
+Para la asignación de direcciones IP, se aplicaron las reglas de subneteo y direccionamiento establecidas en la guía de diseño estructurado. Se verificó la correcta asignación de direcciones y se implementaron máscaras de subred adecuadas para optimizar el uso de direcciones.
 
 **Ejemplo de asignación de IP:**
 ```
@@ -23,19 +18,19 @@ ip address 192.168.1.1 255.255.255.0
 ```
 
 ### 2.2. Montaje de la Topología
-Se utilizó Cisco Packet Tracer para la simulación, incluyendo los siguientes dispositivos:
-- Switches Cisco Serie 2960
-- Router Cisco Serie 2811 con módulo WIC-2T
-- Wireless LAN Controller (WLC) 3504
-- Lightweight Access Point (LAP) 3702i
+Se utilizó Cisco Packet Tracer para diseñar y simular la topología de red. Los dispositivos seleccionados incluyen:
+- **Switches Cisco Serie 2960**, configurados con VLANs y conexiones Trunk.
+- **Router Cisco Serie 2811 con módulo WIC-2T**, utilizado para el enrutamiento entre VLANs y la salida a Internet.
+- **Wireless LAN Controller (WLC) 3504**, para gestionar los puntos de acceso inalámbricos.
+- **Lightweight Access Point (LAP) 3702i**, para proporcionar conectividad WiFi a los clientes móviles.
 
-**Configuración en Packet Tracer:**
-1. Añadir los dispositivos.
-2. Conectar con cables adecuados (cobre cruzado, fibra, etc.).
-3. Configurar interfaces y VLANs en switches.
+**Pasos en Packet Tracer:**
+1. Agregar los dispositivos y configurar sus interfaces.
+2. Conectar los equipos utilizando los medios de transmisión adecuados (cables cruzados, directos o fibra óptica).
+3. Configurar las VLANs y asignar los puertos de acceso y trunk en los switches.
 
 ### 2.3. Configuración de Equipos
-Se configuraron los switches y routers siguiendo la documentación de Cisco y las lecturas recomendadas.
+Cada equipo de la red fue configurado siguiendo la documentación oficial de Cisco y mejores prácticas de redes.
 
 **Ejemplo de configuración de VLAN en un switch:**
 ```
@@ -47,10 +42,15 @@ switchport mode access
 switchport access vlan 30
 ```
 
+Se implementaron políticas de seguridad como contraseñas en las interfaces de administración y la restricción de acceso a Telnet y SSH.
+
 ### 2.4. Configuración de VLANs y Servicios
-- Creación y configuración de VLANs según el esquema de direccionamiento.
-- Configuración de servicios como DHCP, NAT y DNS.
-- Configuración de protocolos de enrutamiento (EIGRP/OSPF).
+Se configuraron los siguientes servicios para garantizar la conectividad y el correcto funcionamiento de la red:
+- **VLANs:** Segmentación de la red en diferentes dominios de broadcast.
+- **DHCP:** Asignación automática de direcciones IP a los dispositivos dentro de cada VLAN.
+- **NAT:** Traducción de direcciones privadas a una dirección pública para acceso a Internet.
+- **DNS:** Resolución de nombres de dominio dentro de la red interna.
+- **Enrutamiento OSPF/EIGRP:** Para garantizar la comunicación entre subredes.
 
 **Ejemplo de configuración OSPF:**
 ```
@@ -61,23 +61,23 @@ network 192.168.1.0 0.0.0.255 area 0
 ## 3. Resultados y Verificación
 
 ### 3.1. Asignación de Direcciones IP
-Se verificó la correcta asignación de direcciones IP en los dispositivos terminales e intermedios utilizando los comandos de Cisco Packet Tracer.
-
-**Verificación:**
+Se verificó que las direcciones IP fueran asignadas correctamente utilizando el siguiente comando en los routers y switches:
 ```
 show ip interface brief
 ```
+Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
 
 ### 3.2. Pruebas de Conectividad
-Se realizaron pruebas de conectividad entre los PCs y dispositivos móviles dentro de la misma VLAN y entre VLANs diferentes. 
+Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
 
-**Comando de prueba:**
+**Ejemplo de prueba de conectividad:**
 ```
 ping 192.168.1.10
 ```
+Se registraron los tiempos de respuesta y se resolvieron problemas de conectividad mediante el análisis de la tabla de rutas y las configuraciones de VLANs.
 
 ### 3.3. Configuración y Pruebas de Telnet
-Se verificó el acceso remoto a los switches y routers mediante Telnet. 
+Se habilitó el acceso remoto a los switches y routers utilizando Telnet para facilitar la administración remota.
 
 **Configuración:**
 ```
@@ -85,23 +85,38 @@ line vty 0 4
 password cisco
 login
 ```
+Se realizaron pruebas de acceso remoto desde distintas estaciones de trabajo para verificar la seguridad del acceso.
 
 ### 3.4. Configuración de Enrutamiento
-Se implementó OSPF/EIGRP en las interfaces requeridas y se validó la conectividad entre subredes.
+Se implementó y probó el protocolo de enrutamiento OSPF/EIGRP, asegurando la comunicación eficiente entre redes separadas.
+
+**Verificación de enrutamiento:**
+```
+show ip route
+```
 
 ### 3.5. Pruebas de Acceso a la Página Web
-Se configuró un servidor web y un servidor DNS con el dominio personalizado `iniciales_nombres_estudiantes.net`. Se validó que todos los usuarios pudieran acceder al sitio web desde cualquier nodo de la red.
+Se configuró un servidor web y un servidor DNS con un dominio personalizado (`iniciales_nombres_estudiantes.net`). Se verificó que todos los usuarios pudieran acceder al sitio web mediante pruebas en navegadores web.
 
 ## 4. Retos y Soluciones
-Se documentaron los problemas encontrados durante la configuración y las soluciones aplicadas para garantizar el correcto funcionamiento de la red. 
+Se documentaron los principales problemas encontrados y las soluciones aplicadas para optimizar la red:
 
-**Ejemplo de error:** No había acceso a Internet debido a la falta de configuración NAT.
-**Solución:** Configurar NAT:
+**Ejemplo de problema:** Falta de acceso a Internet debido a la ausencia de configuración NAT.
+**Solución:** Implementar NAT dinámico:
 ```
 ip nat inside source list 1 interface serial0/0/0 overload
 ```
+Otros problemas resueltos incluyeron conflictos de direcciones IP y errores de configuración de VLANs.
 
 ## 5. Conclusiones y Recomendaciones
-- Se reforzaron los conocimientos sobre configuración de redes SOHO y servicios IPv4.
-- La simulación permitió validar conceptos de subneteo, VLANs, enrutamiento y servicios de red.
-- Se recomienda revisar configuraciones antes de la prueba final para evitar errores de conectividad.
+- Se reforzaron conocimientos en la configuración de redes SOHO y en el uso de servicios IPv4.
+- Se validó la importancia del subneteo y las VLANs para la optimización de redes empresariales.
+- Se recomienda revisar la documentación de Cisco antes de realizar cambios en la configuración final.
+- Se deben realizar más pruebas de seguridad para evitar accesos no autorizados en la red.
+
+## 6. Referencias
+[1] IEEE 802.3, "Ethernet Standard," IEEE, 2018.
+[2] IEEE 802.11, "Wireless LAN Standard," IEEE, 2021.
+[3] Cisco Networking Academy, "Introduction to Networks," Cisco Press, 2023.
+[4] W. Stallings, "Data and Computer Communications," 10th ed., Pearson, 2020.
+[5] Cisco Systems, "Packet Tracer User Guide," Cisco, 2022.
