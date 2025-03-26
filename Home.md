@@ -54,6 +54,91 @@ Se configuraron los siguientes servicios para garantizar la conectividad y el co
 
 **Ejemplo de configuración OSPF:**
 ```
+## Evaluación y Configuración de Servicios de Red
+
+### Evaluación de servicios de red requeridos
+- Asignación estática para routers y switches.
+- Asignación dinámica (DHCP) para clientes finales.
+- NAT dinámico para comunicación externa.
+- Servicios de DHCP, NAT y DNS configurados en el router principal.
+
+### Asignación eficiente del esquema de direccionamiento
+- Distribución eficiente de subredes según la tabla de direccionamiento.
+- Uso de IP privadas dentro de la red y públicas para conexión externa.
+- Comandos de verificación:
+  - Windows: `ipconfig`
+  - Linux: `ifconfig` / `ip addr show`
+
+### Configuración de VLANs
+```cisco
+vlan 10
+name Ventas
+vlan 20
+name Administración
+vlan 30
+name IT
+```
+- Verificación:
+```cisco
+show vlan brief
+```
+
+### Verificación de conectividad
+- Comprobación con `ping` dentro de la VLAN.
+- Uso de `tracert` / `traceroute` para verificar rutas de conexión.
+- Verificación de conexión con la puerta de enlace.
+
+### Solución de problemas de conectividad
+- Habilitación de enrutamiento entre VLANs:
+```cisco
+ip routing
+```
+- Configuración de interfaces VLAN:
+```cisco
+interface vlan 10
+ip address 192.168.10.1 255.255.255.0
+no shutdown
+```
+- Verificación con `ping` y `tracert`.
+
+### Verificación del protocolo STP
+```cisco
+show spanning-tree
+```
+- Identificación del switch puente raíz mediante prioridad y costo.
+
+### Configuración de acceso por Telnet
+```cisco
+line vty 0 4
+password cisco
+login
+```
+- Acceso:
+```shell
+telnet [IP]
+```
+
+### Configuración de protocolo de enrutamiento
+#### OSPF:
+```cisco
+router ospf 1
+network 192.168.1.0 0.0.0.255 area 0
+```
+
+### Acceso a la página web personalizada
+- Servidor web escucha en el puerto 80.
+- Dominio gestionado por un servidor DNS interno.
+- Validación con `nslookup` y navegadores.
+
+### Servicios adicionales necesarios
+- Implementación de Syslog para monitoreo.
+- Uso de SNMP para gestión remota.
+
+### Documentación de configuraciones
+```cisco
+show running-config
+```
+- Exportación en un archivo `.txt` para referencia futura.
 router ospf 1
 network 192.168.1.0 0.0.0.255 area 0
 ```
