@@ -113,10 +113,13 @@ Otros problemas resueltos incluyeron conflictos de direcciones IP y errores de c
 - Se validó la importancia del subneteo y las VLANs para la optimización de redes empresariales.
 - Se recomienda revisar la documentación de Cisco antes de realizar cambios en la configuración final.
 - Se deben realizar más pruebas de seguridad para evitar accesos no autorizados en la red.
-
 ## 6. Referencias
 [1] IEEE 802.3, "Ethernet Standard," IEEE, 2018.
 [2] IEEE 802.11, "Wireless LAN Standard," IEEE, 2021.
 [3] Cisco Networking Academy, "Introduction to Networks," Cisco Press, 2023.
-[4] W. Stallings, "Data and Computer Communications," 10th ed., Pearson, 2020.
-[5] Cisco Systems, "Packet Tracer User Guide," Cisco, 2022.
+[4] Cisco Systems, "Packet Tracer User Guide," Cisco, 2022.
+
+## 7. Autores
+**María José García Castañeda**  
+**Juan Diego Rojas Espitia**  
+**Santiago Torres Porras** 
