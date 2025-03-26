@@ -140,13 +140,13 @@ show running-config
 - Exportación en un archivo `.txt` para referencia futura.
 router ospf 1
 network 192.168.1.0 0.0.0.255 area 0
-```
+
 
 ## 3. Resultados y Verificación
 
 ### 3.1. Asignación de Direcciones IP
 Se verificó que las direcciones IP fueran asignadas correctamente utilizando el siguiente comando en los routers y switches:
-```
+´´´
 show ip interface brief
 ```
 Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
