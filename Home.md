@@ -53,7 +53,6 @@ Se configuraron los siguientes servicios para garantizar la conectividad y el co
 - **Enrutamiento OSPF/EIGRP:** Para garantizar la comunicación entre subredes.
 
 **Ejemplo de configuración OSPF:**
-```
 ## Evaluación y Configuración de Servicios de Red
 
 ### Evaluación de servicios de red requeridos
