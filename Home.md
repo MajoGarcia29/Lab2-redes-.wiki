@@ -23,7 +23,7 @@ ip address 192.168.30.1 255.255.252.0
 ```
 
 ### 2.2. Montaje de la Topología
-# **Topología de la Red*
+# *Topología de la Red*
 
 Para la implementación de la red, se utilizó una **topología de red híbrida**, que proporciona una estructura organizada y eficiente para la distribución de la conexión.
 
