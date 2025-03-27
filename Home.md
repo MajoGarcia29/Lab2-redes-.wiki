@@ -108,7 +108,6 @@ ip address 192.168.30.1 255.255.252.0
 no shutdown
 ```
 
-### Verificación con ping y tracert
 
 ### Verificación del protocolo STP
 ```cisco
@@ -163,14 +162,8 @@ show ip interface brief
 - Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
 
 ### 2. Pruebas de Conectividad
-Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
-
-Ejemplo de prueba de conectividad:
-```shell
-ping 192.168.1.10
-```
-
-Se registraron los tiempos de respuesta y se resolvieron problemas de conectividad mediante el análisis de la tabla de rutas y las configuraciones de VLANs.
+-Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
+-Se registraron los tiempos de respuesta y se resolvieron problemas de conectividad mediante el análisis de la tabla de rutas y las configuraciones de VLANs.
 
 ### 3. Configuración y Pruebas de Telnet
 Se habilitó el acceso remoto a los switches y routers utilizando Telnet para facilitar la administración remota.
@@ -197,7 +190,7 @@ Se configuró un servidor web y un servidor DNS con un dominio personalizado (`i
 ## Retos y Soluciones
 Se documentaron los principales problemas encontrados y las soluciones aplicadas para optimizar la red:
 
-**Ejemplo de problema:** Falta de acceso a Internet debido a la ausencia de configuración NAT.
+Falta de acceso a Internet debido a la ausencia de configuración NAT.
 
 **Solución:** Implementar NAT dinámico:
 ```cisco
