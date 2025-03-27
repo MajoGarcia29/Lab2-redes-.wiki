@@ -82,7 +82,6 @@ vlan 65
 name Administración  
 vlan 99  
 name Gestión  
-
 ```
 - Verificación:
 ```cisco
