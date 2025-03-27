@@ -89,11 +89,15 @@ show vlan brief
 
 ### Solución de problemas de conectividad
 - Habilitación de enrutamiento entre VLANs:
-´´´cisco
+
+´´´
+cisco
 ip routing
 ```
 - Configuración de interfaces VLAN:
-´´´cisco
+
+´´´
+cisco
 interface vlan 10
 ip address 192.168.10.1 255.255.255.0
 no shutdown
@@ -101,25 +105,31 @@ no shutdown
 - Verificación con `ping` y `tracert`.
 
 ### Verificación del protocolo STP
-´´´cisco
+
+´´´
+cisco
 show spanning-tree
 ```
 - Identificación del switch puente raíz mediante prioridad y costo.
 
 ### Configuración de acceso por Telnet
-´´´cisco
+´´´
+cisco
 line vty 0 4
 password cisco
 login
 ```
 - Acceso:
+
 ´´´shell
 telnet [IP]
 ```
 
 ### Configuración de protocolo de enrutamiento
 #### OSPF:
-´´´cisco
+
+´´´
+cisco
 router ospf 1
 network 192.168.1.0 0.0.0.255 area 0
 ```
@@ -134,7 +144,9 @@ network 192.168.1.0 0.0.0.255 area 0
 - Uso de SNMP para gestión remota.
 
 ### Documentación de configuraciones
-´´´cisco
+
+´´´
+cisco
 show running-config
 ```
 - Exportación en un archivo `.txt` para referencia futura.
@@ -150,7 +162,7 @@ Se verificó que las direcciones IP fueran asignadas correctamente utilizando el
 ´´´
 show ip interface brief
 ```
-Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
+-Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
 
 ### 3.2. Pruebas de Conectividad
 Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
@@ -178,6 +190,7 @@ Se realizaron pruebas de acceso remoto desde distintas estaciones de trabajo par
 Se implementó y probó el protocolo de enrutamiento OSPF/EIGRP, asegurando la comunicación eficiente entre redes separadas.
 
 **Verificación de enrutamiento:**
+
 ´´´
 show ip route
 ```
@@ -190,6 +203,7 @@ Se documentaron los principales problemas encontrados y las soluciones aplicadas
 
 **Ejemplo de problema:** Falta de acceso a Internet debido a la ausencia de configuración NAT.
 **Solución:** Implementar NAT dinámico:
+
 ´´´
 ip nat inside source list 1 interface serial0/0/0 overload
 ```
