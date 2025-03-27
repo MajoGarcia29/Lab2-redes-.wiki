@@ -87,124 +87,112 @@ show vlan brief
 - Uso de `tracert` / `traceroute` para verificar rutas de conexión.
 - Verificación de conexión con la puerta de enlace.
 
-### Solución de problemas de conectividad
-- Habilitación de enrutamiento entre VLANs:
+## Solución de problemas de conectividad
 
-´´´
-cisco
+### Habilitación de enrutamiento entre VLANs:
+```cisco
 ip routing
 ```
-- Configuración de interfaces VLAN:
 
-´´´
-cisco
+### Configuración de interfaces VLAN:
+```cisco
 interface vlan 10
 ip address 192.168.10.1 255.255.255.0
 no shutdown
 ```
-- Verificación con `ping` y `tracert`.
+
+### Verificación con ping y tracert
 
 ### Verificación del protocolo STP
-
-´´´
-cisco
+```cisco
 show spanning-tree
 ```
+
 - Identificación del switch puente raíz mediante prioridad y costo.
 
-### Configuración de acceso por Telnet
-´´´
-cisco
+## Configuración de acceso por Telnet
+```cisco
 line vty 0 4
 password cisco
 login
 ```
-- Acceso:
 
-´´´shell
+### Acceso:
+```shell
 telnet [IP]
 ```
 
-### Configuración de protocolo de enrutamiento
-#### OSPF:
-
-´´´
-cisco
+## Configuración de protocolo de enrutamiento
+### OSPF:
+```cisco
 router ospf 1
 network 192.168.1.0 0.0.0.255 area 0
 ```
 
-### Acceso a la página web personalizada
+## Acceso a la página web personalizada
 - Servidor web escucha en el puerto 80.
 - Dominio gestionado por un servidor DNS interno.
 - Validación con `nslookup` y navegadores.
 
-### Servicios adicionales necesarios
+## Servicios adicionales necesarios
 - Implementación de Syslog para monitoreo.
 - Uso de SNMP para gestión remota.
 
-### Documentación de configuraciones
-
-´´´
-cisco
+## Documentación de configuraciones
+```cisco
 show running-config
 ```
+
 - Exportación en un archivo `.txt` para referencia futura.
-router ospf 1
-network 192.168.1.0 0.0.0.255 area 0
 
+## Resultados y Verificación
 
-## 3. Resultados y Verificación
-
-### 3.1. Asignación de Direcciones IP
+### 1. Asignación de Direcciones IP
 Se verificó que las direcciones IP fueran asignadas correctamente utilizando el siguiente comando en los routers y switches:
-
-´´´
+```cisco
 show ip interface brief
 ```
--Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
+- Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
 
-### 3.2. Pruebas de Conectividad
+### 2. Pruebas de Conectividad
 Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
 
-**Ejemplo de prueba de conectividad:**
-
-´´´
+Ejemplo de prueba de conectividad:
+```shell
 ping 192.168.1.10
 ```
+
 Se registraron los tiempos de respuesta y se resolvieron problemas de conectividad mediante el análisis de la tabla de rutas y las configuraciones de VLANs.
 
-### 3.3. Configuración y Pruebas de Telnet
+### 3. Configuración y Pruebas de Telnet
 Se habilitó el acceso remoto a los switches y routers utilizando Telnet para facilitar la administración remota.
 
 **Configuración:**
-
-´´´
+```cisco
 line vty 0 4
 password cisco
 login
 ```
 Se realizaron pruebas de acceso remoto desde distintas estaciones de trabajo para verificar la seguridad del acceso.
 
-### 3.4. Configuración de Enrutamiento
+### 4. Configuración de Enrutamiento
 Se implementó y probó el protocolo de enrutamiento OSPF/EIGRP, asegurando la comunicación eficiente entre redes separadas.
 
-**Verificación de enrutamiento:**
-
-´´´
+Verificación de enrutamiento:
+```cisco
 show ip route
 ```
 
-### 3.5. Pruebas de Acceso a la Página Web
+### 5. Pruebas de Acceso a la Página Web
 Se configuró un servidor web y un servidor DNS con un dominio personalizado (`iniciales_nombres_estudiantes.net`). Se verificó que todos los usuarios pudieran acceder al sitio web mediante pruebas en navegadores web.
 
-## 4. Retos y Soluciones
+## Retos y Soluciones
 Se documentaron los principales problemas encontrados y las soluciones aplicadas para optimizar la red:
 
 **Ejemplo de problema:** Falta de acceso a Internet debido a la ausencia de configuración NAT.
-**Solución:** Implementar NAT dinámico:
 
-´´´
+**Solución:** Implementar NAT dinámico:
+```cisco
 ip nat inside source list 1 interface serial0/0/0 overload
 ```
 Otros problemas resueltos incluyeron conflictos de direcciones IP y errores de configuración de VLANs.
