@@ -16,6 +16,13 @@ El esquema de direccionamiento se diseñó con base en los siguientes requerimie
 
 Para la asignación de direcciones IP, se aplicaron las reglas de subneteo y direccionamiento establecidas en la guía de diseño estructurado. Se verificó la correcta asignación de direcciones y se implementaron máscaras de subred adecuadas para optimizar el uso de direcciones.
 
+## **Topología de la Red**
+
+Para la implementación de la red, se utilizó una **topología de red híbrida**, que proporciona una estructura organizada y eficiente para la distribución de la conexión.
+
+### **Descripción de la topología híbrida**
+La  *topología de red híbrida* que incluye una *topología en estrella* para la parte del entorno *SOHO (Small Office/Home Office)* y una *topología de bus o jerárquica* en la parte de los servidores e interconexiones a través de enlaces de Internet.
+
 **Ejemplo de asignación de IP:**
 ```
 ip address 192.168.30.1 255.255.252.0  
