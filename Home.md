@@ -10,6 +10,7 @@ Este laboratorio tiene como objetivo reforzar conceptos sobre redes LAN, WLAN, V
     <img src="https://github.com/user-attachments/assets/d133e272-50e1-4170-a1e5-3f9b8aa0e212" width="600" height="250">
 </div>
 El esquema de direccionamiento se diseñó con base en los siguientes requerimientos de cada VLAN:
+
 - **VLAN 30 y VLAN 50:** Deben soportar hasta 1022 clientes cada una.
 - **VLAN 99 y VLAN 65:** Deben soportar hasta 254 clientes cada una.
 
