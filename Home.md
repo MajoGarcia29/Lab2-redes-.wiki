@@ -74,12 +74,15 @@ Se configuraron los siguientes servicios para garantizar la conectividad y el co
 
 ### Configuración de VLANs
 ```cisco
-vlan 10
-name Ventas
-vlan 20
-name Administración
-vlan 30
-name IT
+vlan 30  
+name IT  
+vlan 50  
+name Ventas  
+vlan 65  
+name Administración  
+vlan 99  
+name Gestión  
+
 ```
 - Verificación:
 ```cisco
