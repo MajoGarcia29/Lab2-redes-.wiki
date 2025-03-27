@@ -142,8 +142,13 @@ network 192.168.1.0 0.0.0.255 area 0
 ```cisco
 show running-config
 ```
+## Tabla de direccionamiento
+![image](https://github.com/user-attachments/assets/d133e272-50e1-4170-a1e5-3f9b8aa0e212)
+-Explicación
+• VLAN 30 y 50 requieren hasta 1022 clientes, por lo que se usa una máscara /22 (1024 direcciones totales, 1022 utilizables).
+• VLAN 65 y 99 requieren hasta 254 clientes, por lo que se usa una máscara /24 (256 direcciones totales, 254 utilizables).
+• El gateway de cada VLAN se asigna a la primera dirección del rango.
 
-- Exportación en un archivo `.txt` para referencia futura.
 
 ## Resultados y Verificación
 
