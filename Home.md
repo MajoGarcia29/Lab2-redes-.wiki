@@ -133,7 +133,10 @@ telnet [IP]
 ### OSPF:
 ```cisco
 router ospf 1
-network 192.168.1.0 0.0.0.255 area 0
+ network 192.168.30.0 0.0.3.255 area 0
+ network 192.168.50.0 0.0.3.255 area 0
+ network 192.168.65.0 0.0.0.255 area 0
+ network 192.168.99.0 0.0.0.255 area 0
 ```
 
 ## Acceso a la página web personalizada
