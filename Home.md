@@ -64,9 +64,6 @@ Se configuraron los siguientes servicios para garantizar la conectividad y el co
 - **DNS:** Resolución de nombres de dominio dentro de la red interna.
 - **Enrutamiento OSPF/EIGRP:** Para garantizar la comunicación entre subredes.
 
-**Ejemplo de configuración OSPF:**
-## Evaluación y Configuración de Servicios de Red
-
 ### Evaluación de servicios de red requeridos
 - Asignación estática para routers y switches.
 - Asignación dinámica (DHCP) para clientes finales.
@@ -124,16 +121,16 @@ show spanning-tree
 - Identificación del switch puente raíz mediante prioridad y costo.
 
 ## Configuración de acceso por Telnet
-```cisco
-line vty 0 4
-password cisco
-login
-```
+Para verificar la conectividad mediante **Telnet** desde un PC hacia los switches y el router **R_SOHO**, se debe utilizar el siguiente comando en la línea de comandos:  
 
-### Acceso:
-```shell
-telnet [IP]
-```
+```bash
+telnet 172.21.0.1
+Si la conexión es exitosa, el sistema pedirá autenticación con usuario y contraseña, como se muestra en la siguiente captura:
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/5702177b-4f49-42f1-a7cc-b816e35172e6" width="600" height="250">
+</div>
+En este caso, al intentar ejecutar login sin haber ingresado un usuario válido previamente, el sistema devuelve un error, ya que el comando no es reconocido en este contexto.
+
 
 # Verificación de Conectividad y Enrutamiento con OSPF  
 
