@@ -135,15 +135,36 @@ login
 telnet [IP]
 ```
 
-## Configuración de protocolo de enrutamiento
-### OSPF:
-```cisco
-router ospf 1
- network 192.168.30.0 0.0.3.255 area 0
- network 192.168.50.0 0.0.3.255 area 0
- network 192.168.65.0 0.0.0.255 area 0
- network 192.168.99.0 0.0.0.255 area 0
-```
+# Verificación de Conectividad y Enrutamiento con OSPF  
+
+##  Descripción  
+Esta sección muestra la verificación de conectividad y enrutamiento en una red con el protocolo OSPF (Open Shortest Path First). A través de los comandos `ping`, `show ip route ospf` y `traceroute`, se valida que las rutas están correctamente establecidas y operativas.  
+
+## Captura de Pantalla  
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/686acab1-cd5e-4cf6-b1ee-ca0a5bf2e2fa)" width="600" height="250">
+</div>
+
+## Análisis de los Resultados  
+
+###  Prueba de Conectividad (`ping 172.21.0.1`)  
+El comando `ping` confirma que el router tiene conectividad con la dirección IP `172.21.0.1`.  
+- La tasa de éxito del **100%** indica que no hay pérdida de paquetes.  
+- La latencia promedio es de **8 a 14 ms**.  
+
+###  Verificación de la Tabla de Rutas con OSPF (`show ip route ospf`)  
+- Se observa que el prefijo `172.21.0.0/16` está dividido en subredes más pequeñas.  
+- Todas las rutas están aprendidas a través de **OSPF** con el identificador `[110/65]`, donde `110` es la métrica administrativa de OSPF y `65` es el costo.  
+- La interfaz de salida para todas las rutas es `Serial0/3/0`, utilizando la IP de siguiente salto `201.110.4.2`.  
+
+###  Trazado de Ruta (`traceroute 172.21.0.1`)  
+- Se comprueba el camino que siguen los paquetes hasta el destino.  
+- El primer salto es `201.110.4.2`, lo que confirma que los paquetes están siendo enrutados correctamente.  
+- Los tiempos de respuesta (**22 ms, 0 ms, 5 ms**) indican que no hay problemas significativos de latencia.  
+
+## Conclusión  
+La configuración de **OSPF** funciona correctamente, permitiendo la comunicación dentro de la red y asegurando el enrutamiento adecuado de los paquetes.  
+
 
 ## Acceso a la página web personalizada
 - Servidor web escucha en el puerto 80.
