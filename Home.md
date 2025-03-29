@@ -7,7 +7,7 @@ Este laboratorio tiene como objetivo reforzar conceptos sobre redes LAN, WLAN, V
 
 ### 2.1. Esquema de Direccionamiento IPv4
 <div align="center">
-    <img src="https://github.com/user-attachments/assets/d133e272-50e1-4170-a1e5-3f9b8aa0e212" width="600" height="250">
+    <img src="https://github.com/user-attachments/assets/5503e32a-9375-4a03-8d6b-6965c097e645" width="600" height="250">
 </div>
 
 El esquema de direccionamiento se diseñó con base en los siguientes requerimientos de cada VLAN:
