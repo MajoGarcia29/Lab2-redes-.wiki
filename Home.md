@@ -216,16 +216,16 @@ show ip route
 ### 5. Pruebas de Acceso a la Página Web
 Se configuró un servidor web y un servidor DNS con un dominio personalizado (`iniciales_nombres_estudiantes.net`). Se verificó que todos los usuarios pudieran acceder al sitio web mediante pruebas en navegadores web.
 
-## Retos y Soluciones
-Se documentaron los principales problemas encontrados y las soluciones aplicadas para optimizar la red:
+## Problemas Encontrados y Soluciones  
 
-Falta de acceso a Internet debido a la ausencia de configuración NAT.
+Durante la implementación de la red, se enfrentaron varios desafíos:  
 
-**Solución:** Implementar NAT dinámico:
-```cisco
-ip nat inside source list 1 interface serial0/0/0 overload
-```
-Otros problemas resueltos incluyeron conflictos de direcciones IP y errores de configuración de VLANs.
+-**Problema con OSPF:** Inicialmente, algunas rutas no se propagaban correctamente. Se solucionó verificando la configuración de las interfaces y asegurando que todas estuvieran en la misma área de OSPF.  
+
+-**Error en Telnet:** Se presentó un problema con la autenticación al intentar acceder por Telnet. Se corrigió configurando usuarios y privilegios adecuados en el router.  
+
+-**Latencia en la conexión:** Se observaron tiempos de respuesta elevados en `ping` y `traceroute`. Se optimizó ajustando los timers de OSPF y validando que no hubiera enlaces saturados.  
+
 
 ## 5. Conclusiones y Recomendaciones
 - Se reforzaron conocimientos en la configuración de redes SOHO y en el uso de servicios IPv4.
