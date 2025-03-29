@@ -125,7 +125,9 @@ Para verificar la conectividad mediante **Telnet** desde un PC hacia los switche
 
 ```bash
 telnet 172.21.0.1
+
 Si la conexión es exitosa, el sistema pedirá autenticación con usuario y contraseña, como se muestra en la siguiente captura:
+
 <div align="center">
     <img src="https://github.com/user-attachments/assets/5702177b-4f49-42f1-a7cc-b816e35172e6" width="600" height="250">
 </div>
