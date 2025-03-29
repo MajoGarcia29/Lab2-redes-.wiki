@@ -20,7 +20,7 @@ Para la asignación de direcciones IP, se aplicaron las reglas de subneteo y dir
 
 **Ejemplo de asignación de IP:**
 ```
-ip address 192.168.30.1 255.255.252.0  
+ip address 172.21.0.0 255.255.252.0  
 ```
 
 ### 2.2. Montaje de la Topología
@@ -107,7 +107,7 @@ ip routing
 ### Configuración de interfaces VLAN:
 ```cisco
 interface vlan 30
-ip address 192.168.30.1 255.255.252.0 
+ip address 172.21.0.0 255.255.252.0  
 no shutdown
 ```
 
