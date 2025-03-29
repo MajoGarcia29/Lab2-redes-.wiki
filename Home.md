@@ -78,20 +78,19 @@ Se configuraron los siguientes servicios para garantizar la conectividad y el co
   - Linux: `ifconfig` / `ip addr show`
 
 ### Configuración de VLANs
-```cisco
-vlan 30  
-name IT  
-vlan 50  
-name Ventas  
-vlan 65  
-name Administración  
-vlan 99  
-name Gestión  
-```
+## Verificación de VLANs Configuradas
+
+Para verificar que las VLANs han sido creadas y configuradas correctamente en el switch, se utilizó el siguiente comando:
+
 - Verificación:
 ```cisco
 show vlan brief
 ```
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/cdfb6e5a-29d4-4f8a-b30b-8cb95df65b2a" width="600" height="250">
+</div>
+
+Este resultado muestra las VLANs creadas en el switch y los puertos asignados a cada una de ellas, también permite comprobar que los puertos están correctamente asignados a cada VLAN, asegurando una segmentación adecuada del tráfico de red.
 
 ### Verificación de conectividad
 - Comprobación con `ping` dentro de la VLAN.
