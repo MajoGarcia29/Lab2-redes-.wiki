@@ -142,8 +142,9 @@ Esta sección muestra la verificación de conectividad y enrutamiento en una red
 
 ## Captura de Pantalla  
 <div align="center">
-    <img src="https://github.com/user-attachments/assets/686acab1-cd5e-4cf6-b1ee-ca0a5bf2e2fa)" width="600" height="250">
+    <img src="https://github.com/user-attachments/assets/0780aa43-24a9-4348-bf35-84d0e42a9a72" width="600" height="250">
 </div>
+
 
 ## Análisis de los Resultados  
 
