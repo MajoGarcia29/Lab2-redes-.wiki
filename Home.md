@@ -165,6 +165,24 @@ El comando `ping` confirma que el router tiene conectividad con la dirección IP
 ## Conclusión  
 La configuración de **OSPF** funciona correctamente, permitiendo la comunicación dentro de la red y asegurando el enrutamiento adecuado de los paquetes.  
 
+# Configuración de Equipos de Red: WLC y LAP
+
+## 2. Configuración de WLC y LAP
+Para la implementación de la red inalámbrica, se realizó la configuración de los equipos **Wireless LAN Controller (WLC)** y **Lightweight Access Point (LAP)** considerando los siguientes parámetros:
+
+### Wireless LANs (WLANs) Configuradas:
+- **SSID:** CLIENTES_WIFI1, CLIENTES_WIFI2, CLIENTES_WIFI3
+- **Grupos de AP:** CLIENTES_WIFI1, CLIENTES_WIFI2, CLIENTES_WIFI3
+
+### Access Points Configurados:
+- **Nombre:** LAP1
+- **MAC Address:** `00D0.9732.5001`
+- **Estado:** *Online*
+<div align="center">
+    <img src="https://github.com/user-attachments/assets/55b926ba-7d4f-4602-9b51-1c8406a7ca64" width="600" height="250">
+</div>
+
+
 
 ## Acceso a la página web personalizada
 - Servidor web escucha en el puerto 80.
