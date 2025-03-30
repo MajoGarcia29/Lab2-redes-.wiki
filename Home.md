@@ -165,9 +165,9 @@ El comando `ping` confirma que el router tiene conectividad con la dirección IP
 ## Conclusión  
 La configuración de **OSPF** funciona correctamente, permitiendo la comunicación dentro de la red y asegurando el enrutamiento adecuado de los paquetes.  
 
-# Configuración de Equipos de Red: WLC y LAP
+#2.5 Configuración de Equipos de Red: WLC y LAP
 
-## 2. Configuración de WLC y LAP
+## Configuración de WLC y LAP
 Para la implementación de la red inalámbrica, se realizó la configuración de los equipos **Wireless LAN Controller (WLC)** y **Lightweight Access Point (LAP)** considerando los siguientes parámetros:
 
 ### Wireless LANs (WLANs) Configuradas:
@@ -207,11 +207,11 @@ show ip interface brief
 ```
 - Se revisó que todas las interfaces estuvieran operativas y que no hubiera conflictos de direccionamiento.
 
-### 2. Pruebas de Conectividad
+### 3. Pruebas de Conectividad
 -Se realizaron pruebas de conectividad entre dispositivos dentro de la misma VLAN y entre VLANs diferentes mediante comandos como `ping` y `traceroute`.
 -Se registraron los tiempos de respuesta y se resolvieron problemas de conectividad mediante el análisis de la tabla de rutas y las configuraciones de VLANs.
 
-### 3. Configuración y Pruebas de Telnet
+### 4. Configuración y Pruebas de Telnet
 Se habilitó el acceso remoto a los switches y routers utilizando Telnet para facilitar la administración remota.
 
 **Configuración:**
@@ -222,7 +222,7 @@ login
 ```
 Se realizaron pruebas de acceso remoto desde distintas estaciones de trabajo para verificar la seguridad del acceso.
 
-### 4. Configuración de Enrutamiento
+### 5. Configuración de Enrutamiento
 Se implementó y probó el protocolo de enrutamiento OSPF/EIGRP, asegurando la comunicación eficiente entre redes separadas.
 
 Verificación de enrutamiento:
@@ -230,7 +230,7 @@ Verificación de enrutamiento:
 show ip route
 ```
 
-### 5. Pruebas de Acceso a la Página Web
+### 6. Pruebas de Acceso a la Página Web
 Se configuró un servidor web y un servidor DNS con un dominio personalizado (`iniciales_nombres_estudiantes.net`). Se verificó que todos los usuarios pudieran acceder al sitio web mediante pruebas en navegadores web.
 
 ## Problemas Encontrados y Soluciones  
@@ -244,7 +244,7 @@ Durante la implementación de la red, se enfrentaron varios desafíos:
 -**Latencia en la conexión:** Se observaron tiempos de respuesta elevados en `ping` y `traceroute`. Se optimizó ajustando los timers de OSPF y validando que no hubiera enlaces saturados.  
 
 
-## 5. Conclusiones y Recomendaciones
+## 7. Conclusiones y Recomendaciones
 - Se reforzaron conocimientos en la configuración de redes SOHO y en el uso de servicios IPv4.
 - Se validó la importancia del subneteo y las VLANs para la optimización de redes empresariales.
 - Se recomienda revisar la documentación de Cisco antes de realizar cambios en la configuración final.
@@ -255,7 +255,7 @@ Durante la implementación de la red, se enfrentaron varios desafíos:
 [3] Cisco Networking Academy, "Introduction to Networks," Cisco Press, 2023.
 [4] Cisco Systems, "Packet Tracer User Guide," Cisco, 2022.
 
-## 7. Autores
+## 8. Autores
 *María José García Castañeda*  
 *Juan Diego Rojas Espitia*  
 *Santiago Torres Porras* 
