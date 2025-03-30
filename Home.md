@@ -240,9 +240,6 @@ Verificación de enrutamiento:
 show ip route
 ```
 
-### 6. Pruebas de Acceso a la Página Web
-Se configuró un servidor web y un servidor DNS con un dominio personalizado (`iniciales_nombres_estudiantes.net`). Se verificó que todos los usuarios pudieran acceder al sitio web mediante pruebas en navegadores web.
-
 ## Problemas Encontrados y Soluciones  
 
 Durante la implementación de la red, se enfrentaron varios desafíos:  
