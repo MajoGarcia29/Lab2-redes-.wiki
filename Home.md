@@ -185,13 +185,23 @@ Para la implementación de la red inalámbrica, se realizó la configuración de
 
 
 ## Acceso a la página web personalizada
-- Servidor web escucha en el puerto 80.
-- Dominio gestionado por un servidor DNS interno.
-- Validación con `nslookup` y navegadores.
+## Problema de Conectividad con el Servidor DNS
 
-## Servicios adicionales necesarios
-- Implementación de Syslog para monitoreo.
-- Uso de SNMP para gestión remota.
+En la configuración de la red, se presentó un problema con la conectividad hacia el servidor DNS. Aunque el router lograba alcanzar el segmento de **R Servers**, la conexión no se establecía correctamente con el **DNS Server**, impidiendo la resolución de nombres de dominio.
+
+Sin embargo, al realizar pruebas de **ping** desde el router, se comprobó que este sí podía comunicarse con el **DNS Server**, lo que indica que el problema radicaba en la propagación del tráfico más allá del router o en una configuración incorrecta de los parámetros DNS en los dispositivos de la red SOHO.
+
+### **Posibles Causas**
+- Falta de enrutamiento adecuado hacia el DNS Server.
+- Configuración incorrecta de las direcciones DNS en los clientes.
+- Restricciones en el firewall que bloquean las consultas DNS.
+
+### **Pruebas Realizadas**
+- Se verificó la conectividad con **ping** desde el router al DNS Server (exitoso).
+- Se intentó resolver nombres de dominio desde los clientes de la red SOHO (fallido).
+- Se revisó la configuración de red en los clientes y el router.
+
+Este problema impidió que los usuarios accedieran a la página web personalizada mediante el dominio configurado.
 
 ## Documentación de configuraciones
 ```cisco
