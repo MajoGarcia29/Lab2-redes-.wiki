@@ -200,7 +200,7 @@ show running-config
 
 ## Resultados y Verificación
 
-### 1. Asignación de Direcciones IP
+### Asignación de Direcciones IP
 Se verificó que las direcciones IP fueran asignadas correctamente utilizando el siguiente comando en los routers y switches:
 ```cisco
 show ip interface brief
